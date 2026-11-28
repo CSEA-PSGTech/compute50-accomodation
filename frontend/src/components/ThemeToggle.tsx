@@ -33,7 +33,7 @@ const ThemeToggle: React.FC = () => {
   return (
     <button
       onClick={toggleTheme}
-      className="p-2 rounded-lg bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors duration-200"
+      className="p-2 rounded-lg bg-gray-200 dark:bg-neutral-100 hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors duration-200"
       aria-label="Toggle theme"
     >
       {isDark ? (
@@ -45,7 +45,7 @@ const ThemeToggle: React.FC = () => {
           />
         </svg>
       ) : (
-        <svg className="w-5 h-5 text-gray-800 dark:text-gray-200" fill="currentColor" viewBox="0 0 20 20">
+        <svg className="w-5 h-5 text-gray-800 dark:text-neutral-700" fill="currentColor" viewBox="0 0 20 20">
           <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z" />
         </svg>
       )}

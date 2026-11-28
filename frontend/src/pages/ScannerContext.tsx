@@ -5,6 +5,11 @@ import { deskAPI } from "../api";
 
 type DeskSession = { deskId: string; signature: string } | null;
 
+
+const FATAL_SESSION_ERRORS = ["Invalid or expired desk session", "Desk session not found"];
+const isFatalSessionError = (message?: string) =>
+  !!message && FATAL_SESSION_ERRORS.some((e) => message.includes(e));
+
 interface ScannerContextType {
   scannerMode: boolean;
   deskSession: DeskSession;
@@ -44,12 +49,32 @@ export const ScannerProvider: React.FC<{ children: React.ReactNode }> = ({ child
     
     // Listen for scanned participant IDs
       socket.off("scan-acknowledged").on("scan-acknowledged", ({ uniqueId }: { uniqueId: string }) => {
-        const fourDigit = uniqueId.replace('INF', '');
+        const fourDigit = uniqueId.replace('C50H', '');
         setUniqueIdValue(fourDigit);
         toast.success(`Scanned: ${uniqueId}`);
         });
 
-    socket.off("error").on("error", ({ message }: { message: string }) => toast.error(message));
+    socket.off("error").on("error", ({ message }: { message: string }) => {
+      if (isFatalSessionError(message)) {
+        // stored session no longer exists on the server — stop reconnecting and clear it
+        clearSession();
+        toast.error("Scanner session expired. Please enable scanner mode again.");
+        return;
+      }
+      toast.error(message);
+    });
+  };
+
+  // tear down the socket + stored session without the "disabled" success toast
+  const clearSession = () => {
+    if (socketRef.current) {
+      socketRef.current.disconnect();
+      socketRef.current = null;
+    }
+    setScannerMode(false);
+    setDeskSession(null);
+    setScannerConnected(false);
+    localStorage.removeItem("scannerSession");
   };
 
   const enableScannerMode = async () => {
@@ -72,17 +97,7 @@ export const ScannerProvider: React.FC<{ children: React.ReactNode }> = ({ child
   };
 
   const disableScannerMode = () => {
-    if (socketRef.current) {
-      socketRef.current.disconnect();
-      socketRef.current = null;
-    }
-    setScannerMode(false);
-    setDeskSession(null);
-    setScannerConnected(false);
-
-    // clear localStorage
-    localStorage.removeItem("scannerSession");
-
+    clearSession();
     toast.success("Scanner mode disabled");
   };
 

@@ -1,8 +1,16 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import LightPillar from '../components/LightPillar';
 import { io, Socket } from 'socket.io-client';
 import { Html5Qrcode } from 'html5-qrcode';
 import { toast, Toaster } from 'react-hot-toast';
+
+// Desk sessions live in server memory, so they disappear on a backend restart or
+// after expiry. The server then rejects join-scanner with one of these messages —
+// treat them as fatal: stop and ask for a fresh QR instead of holding a dead socket.
+const FATAL_SESSION_ERRORS = ['Invalid or expired desk session', 'Desk session not found'];
+const isFatalSessionError = (message?: string) =>
+  !!message && FATAL_SESSION_ERRORS.some((e) => message.includes(e));
 
 const Scanner: React.FC = () => {
   const [searchParams] = useSearchParams();
@@ -78,6 +86,16 @@ const Scanner: React.FC = () => {
     socket.on('clear-scan', handleClearScan);
 
     socket.on('error', ({ message }: { message: string }) => {
+      if (isFatalSessionError(message)) {
+        // desk session is gone on the server — stop scanning and the dead socket
+        stopScanner();
+        socket.disconnect();
+        setConnected(false);
+        connectedRef.current = false;
+        setStatusMessage('Session expired — ask the desk to generate a new QR code');
+        toast.error('Scanner session expired. Ask the desk to show a new QR code.');
+        return;
+      }
       setStatusMessage(`Error: ${message}`);
       toast.error(message);
     });
@@ -192,35 +210,38 @@ const Scanner: React.FC = () => {
 
 
   return (
-  <div className="min-h-screen bg-gradient-to-br from-gray-900 via-purple-900/20 to-black p-4 relative overflow-hidden">
-    {/* Animated background */}
-    <div className="absolute inset-0 overflow-hidden pointer-events-none">
-      <div className="absolute w-96 h-96 -top-48 -left-48 bg-purple-500/10 rounded-full blur-3xl animate-pulse"></div>
-      <div className="absolute w-96 h-96 -bottom-48 -right-48 bg-pink-500/10 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }}></div>
-    </div>
+  <div className="min-h-screen bg-[#FAF8F4] p-4 relative overflow-hidden">
+    {/* Animated liquid-gold WebGL background */}
+    <LightPillar
+      topColor="#F8CD86"
+      bottomColor="#FBD9C0"
+      intensity={0.9}
+      rotationSpeed={0.85}
+      className="opacity-70"
+    />
 
-    <div className="absolute inset-0 bg-[linear-gradient(rgba(139,92,246,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(139,92,246,0.03)_1px,transparent_1px)] bg-[size:50px_50px] pointer-events-none"></div>
+    <div className="absolute inset-0 bg-[linear-gradient(rgba(28,26,22,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(28,26,22,0.04)_1px,transparent_1px)] bg-[size:50px_50px] pointer-events-none"></div>
 
     <Toaster position="top-center" />
 
     <div className="max-w-lg mx-auto relative z-10 space-y-4">
       {/* Header Card */}
-      <div className="bg-gray-900/80 backdrop-blur-xl rounded-2xl p-6 shadow-2xl border border-purple-500/30">
-        <h1 className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-300 via-pink-300 to-purple-400 mb-4 text-center">
+      <div className="bg-white/80 backdrop-blur-xl rounded-2xl p-6 shadow-2xl border border-amber-500/30">
+        <h1 className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-600 via-orange-400 to-amber-500 mb-4 text-center">
           QR Scanner
         </h1>
 
         {/* Connection Status */}
         <div className="flex items-center justify-center space-x-3 mb-4">
           <div className={`w-4 h-4 rounded-full ${connected ? 'bg-green-500 animate-pulse' : 'bg-red-500'}`}></div>
-          <span className="text-white font-medium">
+          <span className="text-neutral-900 font-medium">
             {connected ? 'Connected' : 'Connecting...'}
           </span>
         </div>
 
         {/* Status Message */}
-        <div className="bg-purple-500/10 border border-purple-500/30 rounded-xl p-3 text-center">
-          <p className="text-purple-200 text-sm">{statusMessage}</p>
+        <div className="bg-amber-500/10 border border-amber-500/30 rounded-xl p-3 text-center">
+          <p className="text-amber-300 text-sm">{statusMessage}</p>
         </div>
 
         {/* Last Scanned */}
@@ -232,7 +253,7 @@ const Scanner: React.FC = () => {
 
     <button
   onClick={clearScan}
-  className="w-full relative px-4 py-3 overflow-hidden rounded-xl text-white font-semibold tracking-wide shadow-lg transition-all duration-200 active:scale-95 flex items-center justify-center group"
+  className="w-full relative px-4 py-3 overflow-hidden rounded-xl text-neutral-900 font-semibold tracking-wide shadow-lg transition-all duration-200 active:scale-95 flex items-center justify-center group"
 >
   {/* Background gradient layers */}
   <div className="absolute inset-0 bg-gradient-to-r from-red-600 to-red-700 transition-all duration-300 group-hover:scale-105"></div>
@@ -251,8 +272,8 @@ const Scanner: React.FC = () => {
       </div>
 
       {/* Scanner Card */}
-      <div className="bg-gray-900/80 backdrop-blur-xl rounded-2xl p-6 shadow-2xl border border-purple-500/30">
-        <div id="qr-reader" className="rounded-xl overflow-hidden mb-4 min-h-[280px] bg-gray-800/50"></div>
+      <div className="bg-white/80 backdrop-blur-xl rounded-2xl p-6 shadow-2xl border border-amber-500/30">
+        <div id="qr-reader" className="rounded-xl overflow-hidden mb-4 min-h-[280px] bg-neutral-50/50"></div>
 
         {/* Scanner Controls */}
         {scanning && (
@@ -268,7 +289,7 @@ const Scanner: React.FC = () => {
             {/* Stop Scanner button */}
             <button
               onClick={stopScanner}
-              className="w-full bg-gradient-to-r from-red-600 to-red-700 text-white py-3 rounded-xl font-bold shadow-lg transition-all duration-200 active:scale-95"
+              className="w-full bg-gradient-to-r from-red-600 to-red-700 text-neutral-900 py-3 rounded-xl font-bold shadow-lg transition-all duration-200 active:scale-95"
             >
               Stop Scanner
             </button>
@@ -297,9 +318,9 @@ const Scanner: React.FC = () => {
       
 
       {/* Quick Instructions */}
-      <div className="bg-gray-900/60 backdrop-blur-xl rounded-2xl p-5 shadow-xl border border-purple-500/20">
-        <h3 className="text-purple-300 font-bold mb-3 flex items-center">Quick Guide</h3>
-        <ul className="space-y-2 text-gray-300 text-sm">
+      <div className="bg-white/60 backdrop-blur-xl rounded-2xl p-5 shadow-xl border border-amber-500/20">
+        <h3 className="text-amber-600 font-bold mb-3 flex items-center">Quick Guide</h3>
+        <ul className="space-y-2 text-neutral-600 text-sm">
           <li>Keep this page open and connected</li>
           <li>Scan participant QR codes one at a time</li>
           <li>Wait for confirmation before next scan</li>

@@ -5,208 +5,253 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/*
+  ============================================================
+  COMPUTE 50 — Light theme design tokens (refined)
+  Warm ivory surfaces, a layered gold ramp with a copper
+  counter-accent, deep warm ink. Richer, calmer, less flat-orange.
+  ============================================================
+*/
 :root {
-  --color-neon-pink: #FF1E64;
-  --color-dark-bg: #1D1D1D;
+  /* Brand accent — Compute 50 gold ramp (honey -> gold -> deep) */
+  --c50-gold: #E8A53B;
+  --c50-gold-strong: #B4730A;
+  --c50-gold-soft: #F6C564;
+  --c50-amber: #EF8A3C;
+  --c50-copper: #D9693C;       /* warm counter-accent for depth */
+  --c50-champagne: #FBEBC6;    /* pale highlight */
 
-  /* Futuristic theme colors */
-  --color-cyber-purple: #9333ea;
-  --color-cyber-blue: #3b82f6;
-  --color-cyber-cyan: #06b6d4;
+  /* Surfaces & ink */
+  --c50-bg: #FBF7EF;
+  --c50-surface: #FFFFFF;
+  --c50-ink: #211D16;
+  --c50-ink-soft: #6E675C;
+  --c50-line: #EDE6D8;
 
-  /* Font family variables used across components */
-  --font-family-montserrat: 'Montserrat', 'Poppins', 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* Legacy brand vars (kept so stray references don't break; remapped to gold) */
+  --color-neon-pink: #E8A53B;
+  --color-dark-bg: #FBF7EF;
+  --color-cyber-purple: #E8A53B;
+  --color-cyber-blue: #F6C564;
+  --color-cyber-cyan: #EF8A3C;
+
+  /* Font family variables */
+  --font-family-montserrat: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-family-albert: 'Albert Sans', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-family-alexandria: 'Alexandria', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-family-climate: 'Climate Crisis', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
-  /* Theme Colors - Purple/Pink Gradient System */
-  --theme-purple-primary: #9333ea;
-  --theme-purple-light: #d8b4fe;
-  --theme-purple-dark: #581c87;
-  --theme-pink-primary: #ec4899;
-  --theme-pink-light: #f9a8d4;
-  --theme-pink-dark: #831843;
+  /* Theme colors — a warm gold system with copper undertones */
+  --theme-purple-primary: #E8A53B;
+  --theme-purple-light: #F7CE6F;
+  --theme-purple-dark: #A9680A;
+  --theme-pink-primary: #EF8A3C;
+  --theme-pink-light: #F8BE86;
+  --theme-pink-dark: #BC5A24;
 
   /* Background Colors */
-  --theme-bg-primary: #111827;
-  --theme-bg-secondary: #1f2937;
-  --theme-bg-card: rgba(17, 24, 39, 0.6);
-  --theme-bg-input: rgba(31, 41, 55, 0.5);
+  --theme-bg-primary: #FBF7EF;
+  --theme-bg-secondary: #FFFFFF;
+  --theme-bg-card: rgba(255, 255, 255, 0.70);
+  --theme-bg-input: rgba(255, 255, 255, 0.68);
 
   /* Border Colors */
-  --theme-border-primary: rgba(147, 51, 234, 0.3);
-  --theme-border-hover: rgba(236, 72, 153, 0.5);
+  --theme-border-primary: rgba(232, 165, 59, 0.26);
+  --theme-border-hover: rgba(217, 105, 60, 0.42);
 
   /* Glow Colors */
-  --theme-glow-purple: rgba(147, 51, 234, 0.1);
-  --theme-glow-pink: rgba(236, 72, 153, 0.1);
+  --theme-glow-purple: rgba(232, 165, 59, 0.14);
+  --theme-glow-pink: rgba(217, 105, 60, 0.10);
 
   /* Grid Overlay */
-  --theme-grid-color: rgba(139, 92, 246, 0.03);
+  --theme-grid-color: rgba(33, 29, 22, 0.035);
 
-  --animate-float: float 3s ease-in-out infinite;
-  --animate-glow: glow 2s ease-in-out infinite alternate;
-  --animate-pulse-glow: pulseGlow 3s ease-in-out infinite;
-  --animate-fade-in: fadeIn 1.5s ease-out;
-  --animate-slide-up: slideUp 0.8s ease-out;
-  --animate-pulse-slow: pulse-slow 3s ease-in-out infinite;
-  --animate-shimmer: shimmer 2s linear infinite;
+  /* Animations — a richer, soft set for the light theme */
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-glow: softGlow 3.4s ease-in-out infinite alternate;
+  --animate-pulse-glow: pulseSoft 4.5s ease-in-out infinite;
+  --animate-fade-in: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-slide-up: slideUp 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-pulse-slow: pulseSoft 5.5s ease-in-out infinite;
+  --animate-shimmer: sheen 2.6s linear infinite;
+  --animate-aurora: auroraDrift 24s ease-in-out infinite;
+  --animate-gradient: gradientShift 9s ease infinite;
+  --animate-breathe: breathe 6s ease-in-out infinite;
+  --animate-border: borderFlow 6s linear infinite;
 
-  --radius: 0.625rem;
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(33.796% 0.12038 26.555);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --radius: 0.75rem;
+
+  /* shadcn-style tokens — light */
+  --background: #FBF7EF;
+  --foreground: #211D16;
+  --card: #FFFFFF;
+  --card-foreground: #211D16;
+  --popover: #FFFFFF;
+  --popover-foreground: #211D16;
+  --primary: #E8A53B;
+  --primary-foreground: #211D16;
+  --secondary: #F5F0E6;
+  --secondary-foreground: #211D16;
+  --muted: #F5F0E6;
+  --muted-foreground: #6E675C;
+  --accent: #FBEBC6;
+  --accent-foreground: #8A5208;
+  --destructive: #DC2626;
+  --border: #EDE6D8;
+  --input: #E8E1D4;
+  --ring: #E8A53B;
+  --chart-1: #E8A53B;
+  --chart-2: #EF8A3C;
+  --chart-3: #F6C564;
+  --chart-4: #D9693C;
+  --chart-5: #B4730A;
+  --sidebar: #FFFFFF;
+  --sidebar-foreground: #211D16;
+  --sidebar-primary: #E8A53B;
+  --sidebar-primary-foreground: #211D16;
+  --sidebar-accent: #FBEBC6;
+  --sidebar-accent-foreground: #8A5208;
+  --sidebar-border: #EDE6D8;
+  --sidebar-ring: #E8A53B;
 }
 
+/* ===================== Keyframes (richer set) ===================== */
 @keyframes float {
-
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-
-  50% {
-    transform: translateY(-10px);
-  }
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
 }
 
-@keyframes glow {
-  0% {
-    text-shadow: 0 0 20px rgba(255, 30, 100, 0.5);
-    filter: drop-shadow(0 0 20px rgba(255, 30, 100, 0.5));
-  }
-
-  100% {
-    text-shadow: 0 0 30px rgba(255, 30, 100, 0.8), 0 0 40px rgba(255, 30, 100, 0.6);
-    filter: drop-shadow(0 0 35px rgba(255, 30, 100, 0.8));
-  }
+/* soft gold glow — layered drop-shadow for a warmer halo */
+@keyframes softGlow {
+  0% { filter: drop-shadow(0 0 6px rgba(232, 165, 59, 0.22)); }
+  100% { filter: drop-shadow(0 0 18px rgba(239, 138, 60, 0.42)); }
 }
 
-@keyframes pulseGlow {
-
-  0%,
-  100% {
-    transform: scale(1);
-    filter: drop-shadow(0 0 20px rgba(255, 30, 100, 0.5));
-  }
-
-  50% {
-    transform: scale(1.05);
-    filter: drop-shadow(0 0 30px rgba(255, 30, 100, 0.8));
-  }
+@keyframes pulseSoft {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 0.9; transform: scale(1.04); }
 }
 
-@keyframes fadeIn {
-  0% {
-    opacity: 0;
-    transform: scale(0.8);
-  }
-
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
+@keyframes fadeUp {
+  0% { opacity: 0; transform: translateY(16px); }
+  100% { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes slideUp {
-  0% {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  0% { opacity: 0; transform: translateY(28px); }
+  100% { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes pulse-slow {
-
-  0%,
-  100% {
-    opacity: 0.75;
-  }
-
-  50% {
-    opacity: 1;
-  }
+/* drifting aurora blobs for the animated background fallback */
+@keyframes auroraDrift {
+  0%   { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+  33%  { transform: translate3d(6%, -4%, 0) scale(1.12) rotate(3deg); }
+  66%  { transform: translate3d(-5%, 5%, 0) scale(0.95) rotate(-2deg); }
+  100% { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
 }
 
-@keyframes shimmer {
-  0% {
-    background-position: -1000px 0;
-  }
-
-  100% {
-    background-position: 1000px 0;
-  }
+/* sheen sweep for buttons/cards */
+@keyframes sheen {
+  0% { background-position: -220% 0; }
+  100% { background-position: 220% 0; }
 }
 
-/* Utility classes for common theme patterns */
+/* animated gradient text / fills */
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* slow scale+opacity breathing for glow accents */
+@keyframes breathe {
+  0%, 100% { transform: scale(1); opacity: 0.85; }
+  50% { transform: scale(1.06); opacity: 1; }
+}
+
+/* travelling conic highlight for gradient borders */
+@keyframes borderFlow {
+  0% { --angle: 0deg; transform: rotate(0deg); }
+  100% { --angle: 360deg; transform: rotate(360deg); }
+}
+
+/* ===================== Utility classes ===================== */
 .theme-bg-gradient {
-  background: linear-gradient(to bottom right, var(--theme-bg-primary), rgba(147, 51, 234, 0.2), #000);
+  background:
+    radial-gradient(1200px 620px at 8% -12%, rgba(246, 197, 100, 0.16), transparent 60%),
+    radial-gradient(1000px 640px at 112% 8%, rgba(239, 138, 60, 0.12), transparent 60%),
+    radial-gradient(900px 560px at 50% 120%, rgba(251, 235, 198, 0.4), transparent 66%),
+    linear-gradient(180deg, #FFFCF6 0%, var(--c50-bg) 100%);
 }
 
 .theme-text-gradient {
-  background: linear-gradient(to right, var(--theme-purple-light), var(--theme-pink-light), var(--theme-purple-primary));
+  background: linear-gradient(90deg, #B4730A, #E8A53B, #EF8A3C, #D9693C, #E8A53B);
+  background-size: 220% auto;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  animation: var(--animate-gradient);
 }
 
 .theme-button-gradient {
-  background: linear-gradient(to right, var(--theme-purple-primary), var(--theme-pink-primary));
+  background: linear-gradient(90deg, #E8A53B, #EF8A3C);
+}
+
+/* soft elevated card used across the app */
+.c50-card {
+  background: var(--c50-surface);
+  border: 1px solid var(--c50-line);
+  box-shadow: 0 1px 2px rgba(33, 29, 22, 0.04), 0 14px 34px -20px rgba(33, 29, 22, 0.20);
+}
+
+/* animated sheen overlay helper */
+.c50-sheen {
+  background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.65) 45%, transparent 70%);
+  background-size: 220% 100%;
+  animation: var(--animate-shimmer);
+}
+
+/* animated gold gradient border (wrap content; adds a flowing rim) */
+.c50-gradient-border {
+  position: relative;
+  border-radius: var(--radius);
+  background: var(--c50-surface);
+}
+.c50-gradient-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(130deg, #F6C564, #EF8A3C, #D9693C, #F6C564);
+  background-size: 300% 300%;
+  animation: gradientShift 8s ease infinite;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* soft breathing glow accent */
+.c50-glow {
+  animation: var(--animate-breathe);
+  filter: drop-shadow(0 8px 24px rgba(239, 138, 60, 0.18));
 }
 
 body {
-  background-color: #000000;
-  color: white;
+  background-color: var(--c50-bg);
+  color: var(--c50-ink);
   margin: 0;
-  font-family: 'Montserrat', 'Poppins', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+  letter-spacing: -0.011em;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background-image: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.05) 1px, transparent 0);
+  /* subtle warm dot grid */
+  background-image: radial-gradient(circle at 1px 1px, var(--theme-grid-color) 1px, transparent 0);
   background-size: 40px 40px;
 }
 
-.scrollbar-hide::-webkit-scrollbar {
-  display: none;
-}
-
-.scrollbar-hide {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
 
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
@@ -249,135 +294,35 @@ body {
   --radius-4xl: calc(var(--radius) + 16px);
 }
 
-/* Removed .dark class - dark theme is now default */
-
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
-
   body {
     @apply bg-background text-foreground;
   }
 }
 
-.bad-script-regular {
-  font-family: "Bad Script", cursive;
-  font-weight: 400;
-  font-style: normal;
-}
-
-.tomorrow-thin {
-  font-family: "Tomorrow", sans-serif;
-  font-weight: 100;
-  font-style: normal;
-}
-
-.tomorrow-extralight {
-  font-family: "Tomorrow", sans-serif;
-  font-weight: 200;
-  font-style: normal;
-}
-
-.tomorrow-light {
-  font-family: "Tomorrow", sans-serif;
-  font-weight: 300;
-  font-style: normal;
-}
-
-.tomorrow-regular {
-  font-family: "Tomorrow", sans-serif;
-  font-weight: 400;
-  font-style: normal;
-}
-
-.tomorrow-medium {
-  font-family: "Tomorrow", sans-serif;
-  font-weight: 500;
-  font-style: normal;
-}
-
-.tomorrow-semibold {
-  font-family: "Tomorrow", sans-serif;
-  font-weight: 600;
-  font-style: normal;
-}
-
-.tomorrow-bold {
-  font-family: "Tomorrow", sans-serif;
-  font-weight: 700;
-  font-style: normal;
-}
-
-.tomorrow-extrabold {
-  font-family: "Tomorrow", sans-serif;
-  font-weight: 800;
-  font-style: normal;
-}
-
-.tomorrow-black {
-  font-family: "Tomorrow", sans-serif;
-  font-weight: 900;
-  font-style: normal;
-}
-
-.tomorrow-thin-italic {
-  font-family: "Tomorrow", sans-serif;
-  font-weight: 100;
-  font-style: italic;
-}
-
-.tomorrow-extralight-italic {
-  font-family: "Tomorrow", sans-serif;
-  font-weight: 200;
-  font-style: italic;
-}
-
-.tomorrow-light-italic {
-  font-family: "Tomorrow", sans-serif;
-  font-weight: 300;
-  font-style: italic;
-}
-
-.tomorrow-regular-italic {
-  font-family: "Tomorrow", sans-serif;
-  font-weight: 400;
-  font-style: italic;
-}
-
-.tomorrow-medium-italic {
-  font-family: "Tomorrow", sans-serif;
-  font-weight: 500;
-  font-style: italic;
-}
-
-.tomorrow-semibold-italic {
-  font-family: "Tomorrow", sans-serif;
-  font-weight: 600;
-  font-style: italic;
-}
-
-.tomorrow-bold-italic {
-  font-family: "Tomorrow", sans-serif;
-  font-weight: 700;
-  font-style: italic;
-}
-
-.tomorrow-extrabold-italic {
-  font-family: "Tomorrow", sans-serif;
-  font-weight: 800;
-  font-style: italic;
-}
-
-.tomorrow-black-italic {
-  font-family: "Tomorrow", sans-serif;
-  font-weight: 900;
-  font-style: italic;
-}
+/* ===================== Font helpers (unchanged) ===================== */
+.bad-script-regular { font-family: "Bad Script", cursive; font-weight: 400; font-style: normal; }
+.tomorrow-thin { font-family: "Space Grotesk", "Inter", sans-serif; font-weight: 100; font-style: normal; }
+.tomorrow-extralight { font-family: "Space Grotesk", "Inter", sans-serif; font-weight: 200; font-style: normal; }
+.tomorrow-light { font-family: "Space Grotesk", "Inter", sans-serif; font-weight: 300; font-style: normal; }
+.tomorrow-regular { font-family: "Space Grotesk", "Inter", sans-serif; font-weight: 400; font-style: normal; }
+.tomorrow-medium { font-family: "Space Grotesk", "Inter", sans-serif; font-weight: 500; font-style: normal; }
+.tomorrow-semibold { font-family: "Space Grotesk", "Inter", sans-serif; font-weight: 600; font-style: normal; }
+.tomorrow-bold { font-family: "Space Grotesk", "Inter", sans-serif; font-weight: 700; font-style: normal; }
+.tomorrow-extrabold { font-family: "Space Grotesk", "Inter", sans-serif; font-weight: 800; font-style: normal; }
+.tomorrow-black { font-family: "Space Grotesk", "Inter", sans-serif; font-weight: 900; font-style: normal; }
+.tomorrow-thin-italic { font-family: "Space Grotesk", "Inter", sans-serif; font-weight: 100; font-style: italic; }
+.tomorrow-light-italic { font-family: "Space Grotesk", "Inter", sans-serif; font-weight: 300; font-style: italic; }
+.tomorrow-regular-italic { font-family: "Space Grotesk", "Inter", sans-serif; font-weight: 400; font-style: italic; }
+.tomorrow-medium-italic { font-family: "Space Grotesk", "Inter", sans-serif; font-weight: 500; font-style: italic; }
+.tomorrow-semibold-italic { font-family: "Space Grotesk", "Inter", sans-serif; font-weight: 600; font-style: italic; }
+.tomorrow-bold-italic { font-family: "Space Grotesk", "Inter", sans-serif; font-weight: 700; font-style: italic; }
 
 @layer base {
   html {
     @apply text-[14px] md:text-[16px];
-    /* Scale base font size for mobile */
   }
 }

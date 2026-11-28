@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../components/AuthContext';
 import LightPillar from '../components/LightPillar';
-import infinitumLogo from '../assets/infinitumLogo.png'
 const Login: React.FC = () => {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
@@ -33,62 +32,62 @@ const Login: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-purple-900/20 to-black flex relative overflow-hidden tomorrow-regular">
+    <div className="min-h-screen bg-gradient-to-br from-white via-amber-100/20 to-[#FAF8F4] flex relative overflow-hidden tomorrow-regular">
       {/* Animated background elements */}
       <LightPillar
-        topColor="#9333ea"
-        bottomColor="#ec4899"
-        intensity={0.9}
-        rotationSpeed={0.7}
+        topColor="#F8CD86"
+        bottomColor="#FBD9C0"
+        intensity={0.95}
+        rotationSpeed={0.9}
         interactive={true}
-        glowAmount={0.003}
-        pillarWidth={3.5}
-        pillarHeight={0.6}
-        noiseIntensity={0.}
-        mixBlendMode="screen"
-        className="opacity-70"
+        noiseIntensity={0.6}
+        mixBlendMode="normal"
+        className="opacity-90"
       />
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute w-96 h-96 -top-48 -left-48 bg-purple-500/10 rounded-full blur-3xl animate-pulse"></div>
-        <div className="absolute w-96 h-96 -bottom-48 -right-48 bg-pink-500/10 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }}></div>
-        <div className="absolute w-64 h-64 top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-purple-500/5 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '2s' }}></div>
+        <div className="absolute w-96 h-96 -top-48 -left-48 bg-amber-500/10 rounded-full blur-3xl animate-pulse"></div>
+        <div className="absolute w-96 h-96 -bottom-48 -right-48 bg-orange-500/10 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }}></div>
+        <div className="absolute w-64 h-64 top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-amber-500/5 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '2s' }}></div>
       </div>
 
       {/* Grid overlay */}
-      <div className="absolute inset-0 bg-[linear-gradient(rgba(139,92,246,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(139,92,246,0.03)_1px,transparent_1px)] bg-[size:50px_50px] pointer-events-none"></div>
+      <div className="absolute inset-0 bg-[linear-gradient(rgba(28,26,22,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(28,26,22,0.04)_1px,transparent_1px)] bg-[size:50px_50px] pointer-events-none"></div>
 
-      {/* Logo */}
-      <div className="absolute top-8 left-1/2 transform -translate-x-1/2 z-10">
-        <img
-          src={infinitumLogo}
-          alt="Infinitum Logo"
-          className="h-24 w-auto"
-        />
-      </div>
-
-      {/* Center - Login Form */}
+      {/* Center - Logo + Login Form, one aligned column */}
       <div className="w-full flex items-center justify-center px-6 py-12 relative z-10">
         <div className="w-full max-w-md">
-          <h2 className="text-center text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-300 via-pink-300 to-purple-400 mb-8 tomorrow-bold">
+          {/* Logo */}
+          <div className="text-center select-none mb-6">
+            <img
+              src="/compute%2050_logo.png"
+              alt="Compute 50"
+              className="h-20 md:h-24 w-auto mx-auto object-contain"
+            />
+            <div className="mt-2 text-[11px] font-mono font-semibold tracking-[0.3em] text-amber-600/80 uppercase">
+              Accommodation
+            </div>
+          </div>
+
+          <h2 className="text-center text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-600 via-orange-400 to-amber-500 mb-8 tomorrow-bold">
             Hostel Portal
           </h2>
 
 
           <div className="relative group">
             {/* Glow effect */}
-            <div className="absolute inset-0 bg-gradient-to-r from-purple-600/20 to-pink-600/20 rounded-2xl blur-xl opacity-50 group-hover:opacity-75 transition duration-300"></div>
+            <div className="absolute inset-0 bg-gradient-to-r from-amber-500/20 to-orange-500/20 rounded-2xl blur-xl opacity-50 group-hover:opacity-75 transition duration-300"></div>
 
             {/* Main card */}
             {/* Main card */}
-            <div className="relative bg-gray-900/60 backdrop-blur-xl py-6 px-4 md:px-6 shadow-2xl rounded-2xl border border-purple-500/30">
+            <div className="relative bg-white/60 backdrop-blur-xl py-6 px-4 md:px-6 shadow-2xl rounded-2xl border border-amber-500/30">
               <form className="space-y-5" onSubmit={handleSubmit}>
                 <div>
-                  <label htmlFor="username" className="block text-sm font-medium text-white mb-2">
+                  <label htmlFor="username" className="block text-sm font-medium text-neutral-900 mb-2">
                     Username
                   </label>
                   <div className="relative">
                     <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                      <svg className="h-5 w-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <svg className="h-5 w-5 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                       </svg>
                     </div>
@@ -100,19 +99,19 @@ const Login: React.FC = () => {
                       required
                       value={username}
                       onChange={(e) => setUsername(e.target.value)}
-                      className="appearance-none block w-full pl-10 pr-3 py-3 border border-purple-500/30 rounded-xl placeholder-gray-500 bg-gray-800/50 text-white focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent sm:text-sm transition-all duration-200 hover:border-purple-500/50"
+                      className="appearance-none block w-full pl-10 pr-3 py-3 border border-amber-500/30 rounded-xl placeholder-neutral-400 bg-neutral-50/50 text-neutral-900 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent sm:text-sm transition-all duration-200 hover:border-amber-500/50"
                       placeholder="Enter your username"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label htmlFor="password" className="block text-sm font-medium text-white mb-2">
+                  <label htmlFor="password" className="block text-sm font-medium text-neutral-900 mb-2">
                     Password
                   </label>
                   <div className="relative">
                     <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                      <svg className="h-5 w-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <svg className="h-5 w-5 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                       </svg>
                     </div>
@@ -124,7 +123,7 @@ const Login: React.FC = () => {
                       required
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
-                      className="appearance-none block w-full pl-10 pr-10 py-3 border border-purple-500/30 rounded-xl placeholder-gray-500 bg-gray-800/50 text-white focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent sm:text-sm transition-all duration-200 hover:border-purple-500/50"
+                      className="appearance-none block w-full pl-10 pr-10 py-3 border border-amber-500/30 rounded-xl placeholder-neutral-400 bg-neutral-50/50 text-neutral-900 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent sm:text-sm transition-all duration-200 hover:border-amber-500/50"
                       placeholder="Enter your password"
                     />
                     <button
@@ -133,11 +132,11 @@ const Login: React.FC = () => {
                       className="absolute inset-y-0 right-0 pr-3 flex items-center"
                     >
                       {showPassword ? (
-                        <svg className="h-5 w-5 text-gray-400 hover:text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg className="h-5 w-5 text-neutral-500 hover:text-neutral-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
                         </svg>
                       ) : (
-                        <svg className="h-5 w-5 text-gray-400 hover:text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg className="h-5 w-5 text-neutral-500 hover:text-neutral-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
                         </svg>
@@ -159,12 +158,12 @@ const Login: React.FC = () => {
                     disabled={isLoading}
                     className="relative w-full group overflow-hidden rounded-xl"
                   >
-                    <div className="absolute inset-0 bg-gradient-to-r from-purple-600 to-pink-600 transition-all duration-300 group-hover:scale-105"></div>
-                    <div className="absolute inset-0 bg-gradient-to-r from-purple-500 to-pink-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300 blur"></div>
-                    <div className="relative flex justify-center items-center py-3 px-4 text-sm font-semibold text-white transition-all duration-200">
+                    <div className="absolute inset-0 bg-gradient-to-r from-amber-500 to-orange-500 transition-all duration-300 group-hover:scale-105"></div>
+                    <div className="absolute inset-0 bg-gradient-to-r from-amber-500 to-orange-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300 blur"></div>
+                    <div className="relative flex justify-center items-center py-3 px-4 text-sm font-semibold text-neutral-900 transition-all duration-200">
                       {isLoading ? (
                         <div className="flex items-center">
-                          <svg className="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                          <svg className="animate-spin -ml-1 mr-3 h-5 w-5 text-neutral-900" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                             <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                             <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                           </svg>

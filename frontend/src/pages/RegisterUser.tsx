@@ -124,24 +124,24 @@ const RegisterUser: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-gray-900 via-purple-900/20 to-gray-900 flex items-center justify-center">
+      <div className="min-h-screen bg-gradient-to-br from-white via-amber-100/20 to-[#FAF8F4] flex items-center justify-center">
         <div className="text-center">
-          <div className="animate-spin rounded-full h-16 w-16 border-t-2 border-b-2 border-purple-500 mx-auto mb-4"></div>
-          <p className="text-gray-300 text-lg">Loading users...</p>
+          <div className="animate-spin rounded-full h-16 w-16 border-t-2 border-b-2 border-amber-500 mx-auto mb-4"></div>
+          <p className="text-neutral-600 text-lg">Loading users...</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-purple-900/20 to-gray-900 p-6">
+    <div className="min-h-screen bg-gradient-to-br from-white via-amber-100/20 to-[#FAF8F4] p-6">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="mb-8">
-          <h1 className="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-400 to-purple-400 mb-2">
+          <h1 className="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-500 via-orange-400 to-amber-500 mb-2">
             Register User for Accommodation
           </h1>
-          <p className="text-gray-400">Search and select a user to register for accommodation</p>
+          <p className="text-neutral-500">Search and select a user to register for accommodation</p>
         </div>
 
         {!showRegistrationForm ? (
@@ -149,16 +149,16 @@ const RegisterUser: React.FC = () => {
             {/* Search Bar */}
             <div className="mb-6">
               <div className="relative">
-                <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
+                <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-neutral-500 w-5 h-5" />
                 <input
                   type="text"
-                  placeholder="Search by name or Infinitum ID..."
+                  placeholder="Search by name or Compute 50 ID (C50H...)..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full pl-12 pr-4 py-4 bg-gray-800/50 border border-purple-500/30 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                  className="w-full pl-12 pr-4 py-4 bg-neutral-50/50 border border-amber-500/30 rounded-xl text-neutral-900 placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent"
                 />
               </div>
-              <p className="text-sm text-gray-400 mt-2">
+              <p className="text-sm text-neutral-500 mt-2">
                 Found {filteredUsers.length} user{filteredUsers.length !== 1 ? 's' : ''}
               </p>
             </div>
@@ -169,27 +169,29 @@ const RegisterUser: React.FC = () => {
                 <div
                   key={user._id}
                   onClick={() => handleUserSelect(user)}
-                  className="bg-gray-800/50 border border-purple-500/30 rounded-xl p-6 hover:bg-gray-800/70 hover:border-purple-500/50 transition-all duration-200 cursor-pointer group"
+                  className="bg-neutral-50/50 border border-amber-500/30 rounded-xl p-6 hover:bg-neutral-50/70 hover:border-amber-500/50 transition-all duration-200 cursor-pointer group"
                 >
                   <div className="flex items-start space-x-4">
-                    {user.profilePhoto ? (
-                      <img
-                        src={user.profilePhoto}
-                        alt={user.name}
-                        className="w-16 h-16 rounded-full object-cover border-2 border-purple-500/30 group-hover:border-purple-500/50"
-                      />
-                    ) : (
-                      <div className="w-16 h-16 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center text-white text-2xl font-bold border-2 border-purple-500/30 group-hover:border-purple-500/50">
+                    <div className="relative w-16 h-16 shrink-0">
+                      <div className="w-16 h-16 rounded-full bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center text-neutral-900 text-2xl font-bold border-2 border-amber-500/30 group-hover:border-amber-500/50">
                         {user.name.charAt(0).toUpperCase()}
                       </div>
-                    )}
+                      {user.profilePhoto && (
+                        <img
+                          src={user.profilePhoto}
+                          alt=""
+                          onError={(e) => { e.currentTarget.style.display = 'none'; }}
+                          className="absolute inset-0 w-16 h-16 rounded-full object-cover border-2 border-amber-500/30 group-hover:border-amber-500/50"
+                        />
+                      )}
+                    </div>
                     
                     <div className="flex-1 min-w-0">
-                      <h3 className="text-lg font-semibold text-white truncate group-hover:text-purple-300 transition-colors">
+                      <h3 className="text-lg font-semibold text-neutral-900 truncate group-hover:text-amber-600 transition-colors">
                         {user.name}
                       </h3>
-                      <p className="text-sm text-purple-400 font-mono">{user.uniqueId}</p>
-                      <p className="text-sm text-gray-400 truncate">{user.email}</p>
+                      <p className="text-sm text-amber-500 font-mono">{user.uniqueId}</p>
+                      <p className="text-sm text-neutral-500 truncate">{user.email}</p>
                       
                       <div className="flex items-center space-x-2 mt-2">
                         {user.verified && (
@@ -208,16 +210,16 @@ const RegisterUser: React.FC = () => {
                     </div>
                   </div>
                   
-                  <div className="mt-4 pt-4 border-t border-gray-700">
-                    <p className="text-xs text-gray-400 truncate">
+                  <div className="mt-4 pt-4 border-t border-neutral-200">
+                    <p className="text-xs text-neutral-500 truncate">
                       <span className="font-semibold">College:</span> {user.college}
                     </p>
                     {user.department && (
-                      <p className="text-xs text-gray-400 truncate">
+                      <p className="text-xs text-neutral-500 truncate">
                         <span className="font-semibold">Dept:</span> {user.department}
                       </p>
                     )}
-                    <p className="text-xs text-gray-400">
+                    <p className="text-xs text-neutral-500">
                       <span className="font-semibold">Phone:</span> {user.phone}
                     </p>
                   </div>
@@ -227,60 +229,62 @@ const RegisterUser: React.FC = () => {
 
             {filteredUsers.length === 0 && (
               <div className="text-center py-12">
-                <XCircle className="w-16 h-16 text-gray-500 mx-auto mb-4" />
-                <p className="text-gray-400 text-lg">No users found matching your search</p>
+                <XCircle className="w-16 h-16 text-neutral-400 mx-auto mb-4" />
+                <p className="text-neutral-500 text-lg">No users found matching your search</p>
               </div>
             )}
           </>
         ) : (
           /* Registration Form */
           <div className="max-w-2xl mx-auto">
-            <div className="bg-gray-800/50 border border-purple-500/30 rounded-xl p-8">
+            <div className="bg-neutral-50/50 border border-amber-500/30 rounded-xl p-8">
               <div className="flex items-center justify-between mb-6">
-                <h2 className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400">
+                <h2 className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-500 to-orange-400">
                   Register for Accommodation
                 </h2>
                 <button
                   onClick={handleCancel}
-                  className="text-gray-400 hover:text-white transition-colors"
+                  className="text-neutral-500 hover:text-neutral-900 transition-colors"
                 >
                   <XCircle className="w-6 h-6" />
                 </button>
               </div>
 
               {/* User Info Display */}
-              <div className="bg-gray-900/50 border border-purple-500/20 rounded-lg p-6 mb-6">
+              <div className="bg-white/50 border border-amber-500/20 rounded-lg p-6 mb-6">
                 <div className="flex items-center space-x-4 mb-4">
-                  {selectedUser?.profilePhoto ? (
-                    <img
-                      src={selectedUser.profilePhoto}
-                      alt={selectedUser.name}
-                      className="w-20 h-20 rounded-full object-cover border-2 border-purple-500/30"
-                    />
-                  ) : (
-                    <div className="w-20 h-20 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center text-white text-3xl font-bold">
+                  <div className="relative w-20 h-20 shrink-0">
+                    <div className="w-20 h-20 rounded-full bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center text-neutral-900 text-3xl font-bold">
                       {selectedUser?.name.charAt(0).toUpperCase()}
                     </div>
-                  )}
+                    {selectedUser?.profilePhoto && (
+                      <img
+                        src={selectedUser.profilePhoto}
+                        alt=""
+                        onError={(e) => { e.currentTarget.style.display = 'none'; }}
+                        className="absolute inset-0 w-20 h-20 rounded-full object-cover border-2 border-amber-500/30"
+                      />
+                    )}
+                  </div>
                   
                   <div>
-                    <h3 className="text-xl font-semibold text-white">{selectedUser?.name}</h3>
-                    <p className="text-purple-400 font-mono">{selectedUser?.uniqueId}</p>
+                    <h3 className="text-xl font-semibold text-neutral-900">{selectedUser?.name}</h3>
+                    <p className="text-amber-500 font-mono">{selectedUser?.uniqueId}</p>
                   </div>
                 </div>
                 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
                   <div>
-                    <p className="text-gray-400">Email</p>
-                    <p className="text-white">{selectedUser?.email}</p>
+                    <p className="text-neutral-500">Email</p>
+                    <p className="text-neutral-900">{selectedUser?.email}</p>
                   </div>
                   <div>
-                    <p className="text-gray-400">Phone</p>
-                    <p className="text-white">{selectedUser?.phone}</p>
+                    <p className="text-neutral-500">Phone</p>
+                    <p className="text-neutral-900">{selectedUser?.phone}</p>
                   </div>
                   <div className="md:col-span-2">
-                    <p className="text-gray-400">College</p>
-                    <p className="text-white">{selectedUser?.college}</p>
+                    <p className="text-neutral-500">College</p>
+                    <p className="text-neutral-900">{selectedUser?.college}</p>
                   </div>
                 </div>
               </div>
@@ -289,7 +293,7 @@ const RegisterUser: React.FC = () => {
               <form onSubmit={handleSubmit} className="space-y-6">
                 {/* City */}
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-2">
+                  <label className="block text-sm font-medium text-neutral-600 mb-2">
                     City <span className="text-red-400">*</span>
                   </label>
                   <input
@@ -298,13 +302,13 @@ const RegisterUser: React.FC = () => {
                     onChange={(e) => setCity(e.target.value)}
                     placeholder="Enter city"
                     required
-                    className="w-full px-4 py-3 bg-gray-900/50 border border-purple-500/30 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                    className="w-full px-4 py-3 bg-white/50 border border-amber-500/30 rounded-lg text-neutral-900 placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent"
                   />
                 </div>
 
                 {/* Residential Address */}
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-2">
+                  <label className="block text-sm font-medium text-neutral-600 mb-2">
                     Residential Address <span className="text-red-400">*</span>
                   </label>
                   <textarea
@@ -313,13 +317,13 @@ const RegisterUser: React.FC = () => {
                     placeholder="Enter residential address"
                     required
                     rows={3}
-                    className="w-full px-4 py-3 bg-gray-900/50 border border-purple-500/30 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent resize-none"
+                    className="w-full px-4 py-3 bg-white/50 border border-amber-500/30 rounded-lg text-neutral-900 placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent resize-none"
                   />
                 </div>
 
                 {/* Gender */}
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-2">
+                  <label className="block text-sm font-medium text-neutral-600 mb-2">
                     Gender <span className="text-red-400">*</span>
                   </label>
                   <div className="flex space-x-4">
@@ -329,9 +333,9 @@ const RegisterUser: React.FC = () => {
                         value="male"
                         checked={gender === 'male'}
                         onChange={(e) => setGender(e.target.value as 'male' | 'female')}
-                        className="w-4 h-4 text-purple-500 focus:ring-purple-500 border-gray-300"
+                        className="w-4 h-4 text-amber-500 focus:ring-amber-500 border-gray-300"
                       />
-                      <span className="text-white">Male</span>
+                      <span className="text-neutral-900">Male</span>
                     </label>
                     <label className="flex items-center space-x-2 cursor-pointer">
                       <input
@@ -339,9 +343,9 @@ const RegisterUser: React.FC = () => {
                         value="female"
                         checked={gender === 'female'}
                         onChange={(e) => setGender(e.target.value as 'male' | 'female')}
-                        className="w-4 h-4 text-purple-500 focus:ring-purple-500 border-gray-300"
+                        className="w-4 h-4 text-amber-500 focus:ring-amber-500 border-gray-300"
                       />
-                      <span className="text-white">Female</span>
+                      <span className="text-neutral-900">Female</span>
                     </label>
                   </div>
                 </div>
@@ -351,7 +355,7 @@ const RegisterUser: React.FC = () => {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="flex-1 flex items-center justify-center space-x-2 px-6 py-3 bg-gradient-to-r from-purple-600 to-pink-600 text-white font-semibold rounded-lg hover:from-purple-700 hover:to-pink-700 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2 focus:ring-offset-gray-900 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+                    className="flex-1 flex items-center justify-center space-x-2 px-6 py-3 bg-gradient-to-r from-amber-500 to-orange-500 text-neutral-900 font-semibold rounded-lg hover:from-amber-400 hover:to-orange-500 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:ring-offset-2 focus:ring-offset-gray-900 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
                   >
                     {submitting ? (
                       <>
@@ -370,7 +374,7 @@ const RegisterUser: React.FC = () => {
                     type="button"
                     onClick={handleCancel}
                     disabled={submitting}
-                    className="px-6 py-3 bg-gray-700 text-white font-semibold rounded-lg hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 focus:ring-offset-gray-900 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+                    className="px-6 py-3 bg-neutral-100 text-neutral-900 font-semibold rounded-lg hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 focus:ring-offset-gray-900 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
                   >
                     Cancel
                   </button>

@@ -48,7 +48,7 @@ const OtpInput: React.FC<{
           value={value[index] || ''}
           onChange={(e) => handleChange(e, index)}
           onKeyDown={(e) => handleKeyDown(e, index)}
-          className="w-12 h-12 md:w-16 md:h-16 text-center text-xl md:text-2xl font-bold border-2 border-purple-500/30 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent bg-gray-800/50 text-white"
+          className="w-12 h-12 md:w-16 md:h-16 text-center text-xl md:text-2xl font-bold border-2 border-amber-500/30 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent bg-neutral-50/50 text-neutral-900"
         />
       ))}
     </div>
@@ -91,7 +91,7 @@ const AccommodationDetails: React.FC = () => {
 
     setLoading(true);
     try {
-      const response = await accommodationAPI.getByUniqueId(`INF${uniqueId}`);
+      const response = await accommodationAPI.getByUniqueId(`C50H${uniqueId}`);
       setAccommodationData(response.data.accommodation);
       setSelectedDay(response.data.accommodation.day || '');
       toast.success('Accommodation details loaded successfully');
@@ -261,22 +261,22 @@ const AccommodationDetails: React.FC = () => {
 
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-purple-900/20 to-black relative overflow-hidden p-6 tomorrow-regular">
+    <div className="min-h-screen bg-gradient-to-br from-white via-amber-100/20 to-[#FAF8F4] relative overflow-hidden p-6 tomorrow-regular">
       {/* Animated background elements */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute w-96 h-96 -top-48 -left-48 bg-purple-500/10 rounded-full blur-3xl animate-pulse"></div>
-        <div className="absolute w-96 h-96 -bottom-48 -right-48 bg-pink-500/10 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }}></div>
-        <div className="absolute w-64 h-64 top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-purple-500/5 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '2s' }}></div>
+        <div className="absolute w-96 h-96 -top-48 -left-48 bg-amber-500/10 rounded-full blur-3xl animate-pulse"></div>
+        <div className="absolute w-96 h-96 -bottom-48 -right-48 bg-orange-500/10 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }}></div>
+        <div className="absolute w-64 h-64 top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-amber-500/5 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '2s' }}></div>
       </div>
 
       {/* Grid overlay */}
-      <div className="absolute inset-0 bg-[linear-gradient(rgba(139,92,246,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(139,92,246,0.03)_1px,transparent_1px)] bg-[size:50px_50px] pointer-events-none"></div>
+      <div className="absolute inset-0 bg-[linear-gradient(rgba(28,26,22,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(28,26,22,0.04)_1px,transparent_1px)] bg-[size:50px_50px] pointer-events-none"></div>
 
       <div className="relative z-10">
         <div className="mb-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
           <div>
-            <h1 className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#f0e6ff] via-[#ff6b9d] to-[#8b5cf6] tomorrow-bold">Accommodation Details</h1>
-            <p className="text-gray-300">View and manage guest accommodation information</p>
+            <h1 className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#FEF3C7] via-[#FB923C] to-[#FBBF24] tomorrow-bold">Accommodation Details</h1>
+            <p className="text-neutral-600">View and manage guest accommodation information</p>
           </div>
 
           {/* Scanner Mode Toggle */}
@@ -284,8 +284,8 @@ const AccommodationDetails: React.FC = () => {
             <button
               onClick={scannerMode ? disableScannerMode : enableScannerMode}
               className={`w-full md:w-auto px-4 py-2 rounded-xl font-medium transition-all duration-200 flex items-center justify-center space-x-2 relative overflow-hidden group ${scannerMode
-                ? 'bg-gradient-to-r from-red-600 to-red-700 hover:shadow-lg hover:shadow-red-500/50 text-white'
-                : 'bg-gradient-to-r from-purple-600 to-pink-600 hover:shadow-lg hover:shadow-purple-500/50 text-white'
+                ? 'bg-gradient-to-r from-red-600 to-red-700 hover:shadow-lg hover:shadow-red-500/50 text-neutral-900'
+                : 'bg-gradient-to-r from-amber-500 to-orange-500 hover:shadow-lg hover:shadow-amber-500/50 text-neutral-900'
                 }`}
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -300,7 +300,7 @@ const AccommodationDetails: React.FC = () => {
             {scannerMode && (
               <div className="flex items-center space-x-2 text-sm">
                 <div className={`w-2 h-2 rounded-full ${scannerConnected ? 'bg-green-400 animate-pulse' : 'bg-gray-400'}`}></div>
-                <span className={scannerConnected ? 'text-green-400' : 'text-gray-400'}>
+                <span className={scannerConnected ? 'text-green-400' : 'text-neutral-500'}>
                   {scannerConnected ? 'Connected' : 'Waiting...'}
                 </span>
               </div>
@@ -313,13 +313,13 @@ const AccommodationDetails: React.FC = () => {
 
         {/* Tabs */}
         <div className="mb-6">
-          <div className="border-b border-purple-500/30 overflow-x-auto">
+          <div className="border-b border-amber-500/30 overflow-x-auto">
             <nav className="-mb-px flex space-x-8 min-w-max">
               <button
                 onClick={() => setActiveTab('uniqueId')}
                 className={`py-2 px-1 border-b-2 font-medium text-sm transition-colors duration-200 ${activeTab === 'uniqueId'
-                  ? 'border-pink-500 text-transparent bg-clip-text bg-gradient-to-r from-purple-300 to-pink-300'
-                  : 'border-transparent text-gray-400 hover:text-purple-300'
+                  ? 'border-orange-500 text-transparent bg-clip-text bg-gradient-to-r from-amber-600 to-orange-400'
+                  : 'border-transparent text-neutral-500 hover:text-amber-600'
                   }`}
               >
                 Search by Unique ID
@@ -327,8 +327,8 @@ const AccommodationDetails: React.FC = () => {
               <button
                 onClick={() => setActiveTab('email')}
                 className={`py-2 px-1 border-b-2 font-medium text-sm transition-colors duration-200 ${activeTab === 'email'
-                  ? 'border-pink-500 text-transparent bg-clip-text bg-gradient-to-r from-purple-300 to-pink-300'
-                  : 'border-transparent text-gray-400 hover:text-purple-300'
+                  ? 'border-orange-500 text-transparent bg-clip-text bg-gradient-to-r from-amber-600 to-orange-400'
+                  : 'border-transparent text-neutral-500 hover:text-amber-600'
                   }`}
               >
                 Search by Email
@@ -340,11 +340,11 @@ const AccommodationDetails: React.FC = () => {
         {/* Search Input */}
         <div className="mb-6">
           {activeTab === 'uniqueId' ? (
-            <div className="bg-gray-900/60 backdrop-blur-xl rounded-xl p-6 shadow-2xl border border-purple-500/30 relative">
+            <div className="bg-white/60 backdrop-blur-xl rounded-xl p-6 shadow-2xl border border-amber-500/30 relative">
               {uniqueIdValue && (
                 <button
                   onClick={clearScan}
-                  className="absolute top-4 right-4 px-4 py-2 overflow-hidden rounded-xl text-white font-medium transition-all duration-200 flex items-center group z-10"
+                  className="absolute top-4 right-4 px-4 py-2 overflow-hidden rounded-xl text-neutral-900 font-medium transition-all duration-200 flex items-center group z-10"
                 >
                   <div className="absolute inset-0 bg-gradient-to-r from-red-600 to-red-700 transition-all duration-300 group-hover:scale-105"></div>
                   <div className="absolute inset-0 bg-gradient-to-r from-red-700 to-red-800 opacity-0 group-hover:opacity-100 transition-opacity duration-300 blur"></div>
@@ -365,16 +365,16 @@ const AccommodationDetails: React.FC = () => {
                         size={100}
                       />
                     </div>
-                    <p className="text-xs text-center text-gray-400 mt-2">Scan with mobile</p>
+                    <p className="text-xs text-center text-neutral-500 mt-2">Scan with mobile</p>
                   </div>
                 )}
                 <div className="flex-1 w-full md:w-auto">
                   <div className="flex flex-col items-center space-y-4">
-                    <p className="text-lg font-semibold text-white text-center md:text-left">
+                    <p className="text-lg font-semibold text-neutral-900 text-center md:text-left">
                       Enter 4-digit Unique ID
                     </p>
                     <div className="flex items-center space-x-4">
-                      <span className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#f0e6ff] to-[#ff6b9d]">INF</span>
+                      <span className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-500 to-orange-500">C50H</span>
                       <OtpInput
                         value={uniqueIdValue}
                         onChange={setUniqueIdValue}
@@ -382,7 +382,7 @@ const AccommodationDetails: React.FC = () => {
                       />
                     </div>
                     {loading && (
-                      <div className="flex items-center space-x-2 text-purple-400">
+                      <div className="flex items-center space-x-2 text-amber-500">
                         <svg className="animate-spin h-5 w-5" fill="none" viewBox="0 0 24 24">
                           <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                           <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
@@ -395,9 +395,9 @@ const AccommodationDetails: React.FC = () => {
               </div>
             </div>
           ) : (
-            <div className="bg-gray-900/60 backdrop-blur-xl rounded-xl p-6 shadow-2xl border border-purple-500/30">
+            <div className="bg-white/60 backdrop-blur-xl rounded-xl p-6 shadow-2xl border border-amber-500/30">
               <div className="flex flex-col space-y-4">
-                <label className="block text-sm font-medium text-white">
+                <label className="block text-sm font-medium text-neutral-900">
                   Email Address
                 </label>
                 <div className="flex flex-col md:flex-row space-y-3 md:space-y-0 md:space-x-4">
@@ -406,18 +406,18 @@ const AccommodationDetails: React.FC = () => {
                     value={emailValue}
                     onChange={(e) => setEmailValue(e.target.value)}
                     placeholder="Enter email address"
-                    className="flex-1 px-3 py-3 border border-purple-500/30 rounded-xl placeholder-gray-500 bg-gray-800/50 text-white focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all duration-200 hover:border-purple-500/50"
+                    className="flex-1 px-3 py-3 border border-amber-500/30 rounded-xl placeholder-neutral-400 bg-neutral-50/50 text-neutral-900 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition-all duration-200 hover:border-amber-500/50"
                   />
                   <button
                     onClick={fetchByEmail}
                     disabled={loading}
-                    className="relative w-full md:w-auto px-6 py-3 overflow-hidden rounded-xl text-white font-medium disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 flex items-center justify-center group">
-                    <div className="absolute inset-0 bg-gradient-to-r from-purple-600 to-pink-600 transition-all duration-300 group-hover:scale-105"></div>
-                    <div className="absolute inset-0 bg-gradient-to-r from-purple-500 to-pink-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300 blur"></div>
+                    className="relative w-full md:w-auto px-6 py-3 overflow-hidden rounded-xl text-neutral-900 font-medium disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 flex items-center justify-center group">
+                    <div className="absolute inset-0 bg-gradient-to-r from-amber-500 to-orange-500 transition-all duration-300 group-hover:scale-105"></div>
+                    <div className="absolute inset-0 bg-gradient-to-r from-amber-500 to-orange-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300 blur"></div>
                     <div className="relative flex items-center"
                     >
                       {loading && (
-                        <svg className="animate-spin -ml-1 mr-2 h-4 w-4 text-white" fill="none" viewBox="0 0 24 24">
+                        <svg className="animate-spin -ml-1 mr-2 h-4 w-4 text-neutral-900" fill="none" viewBox="0 0 24 24">
                           <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                           <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                         </svg>
@@ -433,12 +433,12 @@ const AccommodationDetails: React.FC = () => {
 
         {/* Accommodation Details Display */}
         {accommodationData && (
-          <div className="bg-gray-900/60 backdrop-blur-xl rounded-xl shadow-2xl border border-purple-500/30 overflow-hidden">
+          <div className="bg-white/60 backdrop-blur-xl rounded-xl shadow-2xl border border-amber-500/30 overflow-hidden">
             {/* Header */}
-            <div className="bg-gradient-to-r from-purple-600/40 to-pink-600/40 p-6">
+            <div className="bg-gradient-to-r from-amber-500/40 to-orange-500/40 p-6">
               <div>
-                <h2 className="text-2xl font-bold text-white">{accommodationData.name}</h2>
-                <p className="text-purple-100">ID: {accommodationData.uniqueId}</p>
+                <h2 className="text-2xl font-bold text-neutral-900">{accommodationData.name}</h2>
+                <p className="text-amber-100">ID: {accommodationData.uniqueId}</p>
               </div>
             </div>
 
@@ -449,38 +449,38 @@ const AccommodationDetails: React.FC = () => {
                 <div className="space-y-6">
                   {/* Personal Information */}
                   <div className="space-y-4">
-                    <h3 className="text-lg font-semibold text-gray-900 dark:text-white border-b border-gray-200 dark:border-gray-700 pb-2">
+                    <h3 className="text-lg font-semibold text-gray-900 dark:text-neutral-900 border-b border-gray-200 dark:border-neutral-200 pb-2">
                       Personal Information
                     </h3>
                     <div className="space-y-3">
                       <div>
-                        <label className="block text-sm font-medium text-gray-400">Email</label>
-                        <p className="text-white">{accommodationData.email}</p>
+                        <label className="block text-sm font-medium text-neutral-500">Email</label>
+                        <p className="text-neutral-900">{accommodationData.email}</p>
                       </div>
                       <div>
-                        <label className="block text-sm font-medium text-gray-400">Phone</label>
-                        <p className="text-white">{accommodationData.phone}</p>
+                        <label className="block text-sm font-medium text-neutral-500">Phone</label>
+                        <p className="text-neutral-900">{accommodationData.phone}</p>
                       </div>
                       <div>
-                        <label className="block text-sm font-medium text-gray-400">Gender</label>
-                        <p className="text-white capitalize">{accommodationData.gender}</p>
+                        <label className="block text-sm font-medium text-neutral-500">Gender</label>
+                        <p className="text-neutral-900 capitalize">{accommodationData.gender}</p>
                       </div>
                       {accommodationData.day && (
                         <div>
-                          <label className="block text-sm font-medium text-gray-400">Accommodation Days</label>
-                          <p className="text-white">Feb {accommodationData.day}</p>
+                          <label className="block text-sm font-medium text-neutral-500">Accommodation Days</label>
+                          <p className="text-neutral-900">Feb {accommodationData.day}</p>
                         </div>
                       )}
                       <div>
-                        <label className="block text-sm font-medium text-gray-400">College</label>
-                        <p className="text-white">{accommodationData.college}</p>
+                        <label className="block text-sm font-medium text-neutral-500">College</label>
+                        <p className="text-neutral-900">{accommodationData.college}</p>
                       </div>
                     </div>
                   </div>
 
                   {/* Status Section */}
                   <div className="space-y-4">
-                    <h3 className="text-lg font-semibold text-transparent bg-clip-text bg-gradient-to-r from-purple-300 to-pink-300 border-b border-purple-500/20 pb-2">
+                    <h3 className="text-lg font-semibold text-transparent bg-clip-text bg-gradient-to-r from-amber-600 to-orange-400 border-b border-amber-500/20 pb-2">
                       Status
                     </h3>
                     <div className="space-y-3">
@@ -489,18 +489,18 @@ const AccommodationDetails: React.FC = () => {
                           type="checkbox"
                           checked={accommodationData.optin}
                           readOnly
-                          className="rounded border-purple-500/30 text-purple-500 focus:ring-purple-500"
+                          className="rounded border-amber-500/30 text-amber-500 focus:ring-amber-500"
                         />
-                        <label className="text-sm text-gray-300">Opt-in for additional services</label>
+                        <label className="text-sm text-neutral-600">Opt-in for additional services</label>
                       </div>
                       <div className="flex items-center space-x-2">
                         <input
                           type="checkbox"
                           checked={!accommodationData.vacated}
                           readOnly
-                          className="rounded border-purple-500/30 text-purple-500 focus:ring-purple-500"
+                          className="rounded border-amber-500/30 text-amber-500 focus:ring-amber-500"
                         />
-                        <label className="text-sm text-gray-300">Currently Occupying</label>
+                        <label className="text-sm text-neutral-600">Currently Occupying</label>
                       </div>
                     </div>
                   </div>
@@ -510,14 +510,14 @@ const AccommodationDetails: React.FC = () => {
                 <div className="space-y-6">
                   {/* Remarks Section */}
                   <div className="space-y-4">
-                    <h3 className="text-lg font-semibold text-transparent bg-clip-text bg-gradient-to-r from-purple-300 to-pink-300 border-b border-purple-500/20 pb-2">
+                    <h3 className="text-lg font-semibold text-transparent bg-clip-text bg-gradient-to-r from-amber-600 to-orange-400 border-b border-amber-500/20 pb-2">
                       Remarks
                     </h3>
-                    <div className="p-4 bg-gray-800/50 rounded-lg border border-purple-500/20">
+                    <div className="p-4 bg-neutral-50/50 rounded-lg border border-amber-500/20">
                       {accommodationData.remarks ? (
-                        <p className="text-gray-300 italic">"{accommodationData.remarks}"</p>
+                        <p className="text-neutral-600 italic">"{accommodationData.remarks}"</p>
                       ) : (
-                        <p className="text-gray-500 italic">No remarks added</p>
+                        <p className="text-neutral-400 italic">No remarks added</p>
                       )}
                     </div>
                   </div>
@@ -525,28 +525,28 @@ const AccommodationDetails: React.FC = () => {
                   {!accommodationData.allocated ? (
                     /* Day Selection & Allocation (Combined for unallocated) */
                     <div className="space-y-4">
-                      <h3 className="text-lg font-semibold text-transparent bg-clip-text bg-gradient-to-r from-purple-300 to-pink-300 border-b border-purple-500/20 pb-2">
+                      <h3 className="text-lg font-semibold text-transparent bg-clip-text bg-gradient-to-r from-amber-600 to-orange-400 border-b border-amber-500/20 pb-2">
                         Select Days & Allocate
                       </h3>
                       <div className="space-y-2">
                         {['12', '13', '14', '12 & 13', '13 & 14', '12, 13 & 14'].map((day) => (
-                          <label key={day} className="flex items-center space-x-3 cursor-pointer p-3 bg-gray-800/30 rounded-lg hover:bg-gray-800/50 transition-all">
+                          <label key={day} className="flex items-center space-x-3 cursor-pointer p-3 bg-neutral-50/30 rounded-lg hover:bg-neutral-50/50 transition-all">
                             <input
                               type="radio"
                               name="day"
                               value={day}
                               checked={selectedDay === day}
                               onChange={(e) => setSelectedDay(e.target.value)}
-                              className="w-4 h-4 text-purple-500 focus:ring-purple-500 border-gray-500"
+                              className="w-4 h-4 text-amber-500 focus:ring-amber-500 border-gray-500"
                             />
-                            <span className="text-white">Feb {day}</span>
+                            <span className="text-neutral-900">Feb {day}</span>
                           </label>
                         ))}
                       </div>
                       <button
                         onClick={handleAllocateWithDays}
                         disabled={updatingAllocated || !selectedDay}
-                        className="w-full px-4 py-2 bg-gradient-to-r from-green-600 to-green-700 text-white rounded-lg hover:from-green-500 hover:to-green-600 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center space-x-2"
+                        className="w-full px-4 py-2 bg-gradient-to-r from-green-600 to-green-700 text-neutral-900 rounded-lg hover:from-green-500 hover:to-green-600 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center space-x-2"
                       >
                         {updatingAllocated && (
                           <div className="animate-spin rounded-full h-4 w-4 border-t-2 border-b-2 border-white"></div>
@@ -559,7 +559,7 @@ const AccommodationDetails: React.FC = () => {
                     <>
                       {/* Allocation Status */}
                       <div className="space-y-4">
-                        <h3 className="text-lg font-semibold text-transparent bg-clip-text bg-gradient-to-r from-purple-300 to-pink-300 border-b border-purple-500/20 pb-2">
+                        <h3 className="text-lg font-semibold text-transparent bg-clip-text bg-gradient-to-r from-amber-600 to-orange-400 border-b border-amber-500/20 pb-2">
                           Allocation Status
                         </h3>
                         <div className="space-y-3">
@@ -572,7 +572,7 @@ const AccommodationDetails: React.FC = () => {
                           <button
                             onClick={handleRevertAllocation}
                             disabled={updatingAllocated}
-                            className="w-full px-4 py-2 bg-gradient-to-r from-red-600 to-red-700 text-white rounded-lg hover:from-red-500 hover:to-red-600 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center space-x-2"
+                            className="w-full px-4 py-2 bg-gradient-to-r from-red-600 to-red-700 text-neutral-900 rounded-lg hover:from-red-500 hover:to-red-600 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center space-x-2"
                           >
                             {updatingAllocated && (
                               <div className="animate-spin rounded-full h-4 w-4 border-t-2 border-b-2 border-white"></div>
@@ -584,28 +584,28 @@ const AccommodationDetails: React.FC = () => {
 
                       {/* Day Update (Only for allocated) */}
                       <div className="space-y-4">
-                        <h3 className="text-lg font-semibold text-transparent bg-clip-text bg-gradient-to-r from-purple-300 to-pink-300 border-b border-purple-500/20 pb-2">
+                        <h3 className="text-lg font-semibold text-transparent bg-clip-text bg-gradient-to-r from-amber-600 to-orange-400 border-b border-amber-500/20 pb-2">
                           Update Accommodation Days
                         </h3>
                         <div className="space-y-2">
-                          {['12', '13', '14', '12 & 13', '13 & 14', '12, 13 & 14'].map((day) => (
-                            <label key={day} className="flex items-center space-x-3 cursor-pointer p-3 bg-gray-800/30 rounded-lg hover:bg-gray-800/50 transition-all">
+                          {["4 & 5", "3, 4 & 5", "4, 5 & 6", "3, 4, 5 & 6"].map((day) => (
+                            <label key={day} className="flex items-center space-x-3 cursor-pointer p-3 bg-neutral-50/30 rounded-lg hover:bg-neutral-50/50 transition-all">
                               <input
                                 type="radio"
                                 name="day"
                                 value={day}
                                 checked={selectedDay === day}
                                 onChange={(e) => setSelectedDay(e.target.value)}
-                                className="w-4 h-4 text-purple-500 focus:ring-purple-500 border-gray-500"
+                                className="w-4 h-4 text-amber-500 focus:ring-amber-500 border-gray-500"
                               />
-                              <span className="text-white">Feb {day}</span>
+                              <span className="text-neutral-900">Dec {day}</span>
                             </label>
                           ))}
                         </div>
                         <button
                           onClick={handleUpdateDay}
                           disabled={updatingDay || !selectedDay || selectedDay === accommodationData.day}
-                          className="w-full px-4 py-2 bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-lg hover:from-purple-500 hover:to-pink-500 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center space-x-2"
+                          className="w-full px-4 py-2 bg-gradient-to-r from-amber-500 to-orange-500 text-neutral-900 rounded-lg hover:from-amber-500 hover:to-orange-500 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center space-x-2"
                         >
                           {updatingDay && (
                             <div className="animate-spin rounded-full h-4 w-4 border-t-2 border-b-2 border-white"></div>
@@ -616,7 +616,7 @@ const AccommodationDetails: React.FC = () => {
 
                       {/* Vacate Section (Only for allocated) */}
                       <div className="space-y-4">
-                        <h3 className="text-lg font-semibold text-transparent bg-clip-text bg-gradient-to-r from-purple-300 to-pink-300 border-b border-purple-500/20 pb-2">
+                        <h3 className="text-lg font-semibold text-transparent bg-clip-text bg-gradient-to-r from-amber-600 to-orange-400 border-b border-amber-500/20 pb-2">
                           Vacancy Status
                         </h3>
                         {accommodationData.vacated ? (
@@ -630,7 +630,7 @@ const AccommodationDetails: React.FC = () => {
                             <button
                               onClick={handleRevertVacated}
                               disabled={updatingVacated}
-                              className="w-full px-4 py-2 bg-gradient-to-r from-blue-600 to-blue-700 text-white rounded-lg hover:from-blue-500 hover:to-blue-600 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center space-x-2"
+                              className="w-full px-4 py-2 bg-gradient-to-r from-blue-600 to-blue-700 text-neutral-900 rounded-lg hover:from-blue-500 hover:to-blue-600 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center space-x-2"
                             >
                               {updatingVacated && (
                                 <div className="animate-spin rounded-full h-4 w-4 border-t-2 border-b-2 border-white"></div>
@@ -642,7 +642,7 @@ const AccommodationDetails: React.FC = () => {
                           <button
                             onClick={handleVacate}
                             disabled={updatingVacated}
-                            className="w-full px-4 py-2 bg-gradient-to-r from-orange-600 to-orange-700 text-white rounded-lg hover:from-orange-500 hover:to-orange-600 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center space-x-2"
+                            className="w-full px-4 py-2 bg-gradient-to-r from-orange-600 to-orange-700 text-neutral-900 rounded-lg hover:from-orange-500 hover:to-orange-600 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center space-x-2"
                           >
                             {updatingVacated && (
                               <div className="animate-spin rounded-full h-4 w-4 border-t-2 border-b-2 border-white"></div>
@@ -657,19 +657,19 @@ const AccommodationDetails: React.FC = () => {
               </div>
 
               {/* Bottom Section - Address Information */}
-              <div className="mt-8 pt-6 border-t border-[rgba(67,2,105,0.3)]">
+              <div className="mt-8 pt-6 border-t border-[rgba(251,191,36,0.14)]">
                 <div className="space-y-4">
-                  <h3 className="text-lg font-semibold text-transparent bg-clip-text bg-gradient-to-r from-[#f0e6ff] to-[#ff6b9d] border-b border-[rgba(67,2,105,0.3)] pb-2">
+                  <h3 className="text-lg font-semibold text-transparent bg-clip-text bg-gradient-to-r from-[#FEF3C7] to-[#FB923C] border-b border-[rgba(251,191,36,0.14)] pb-2">
                     Address Information
                   </h3>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div>
-                      <label className="block text-sm font-medium text-gray-400">Residential Address</label>
-                      <p className="text-white">{accommodationData.residentialAddress}</p>
+                      <label className="block text-sm font-medium text-neutral-500">Residential Address</label>
+                      <p className="text-neutral-900">{accommodationData.residentialAddress}</p>
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-gray-400">City</label>
-                      <p className="text-white">{accommodationData.city}</p>
+                      <label className="block text-sm font-medium text-neutral-500">City</label>
+                      <p className="text-neutral-900">{accommodationData.city}</p>
                     </div>
                   </div>
                 </div>
@@ -680,17 +680,17 @@ const AccommodationDetails: React.FC = () => {
 
         {/* No Data State */}
         {!accommodationData && !loading && (
-          <div className="bg-gray-900/60 backdrop-blur-xl rounded-xl shadow-2xl border border-[rgba(67,2,105,0.3)] p-6">
+          <div className="bg-white/60 backdrop-blur-xl rounded-xl shadow-2xl border border-[rgba(251,191,36,0.14)] p-6">
             <div className="text-center py-12">
-              <div className="w-16 h-16 bg-purple-500/10 rounded-full flex items-center justify-center mx-auto mb-4 border border-[rgba(67,2,105,0.3)]">
-                <svg className="w-8 h-8 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <div className="w-16 h-16 bg-amber-500/10 rounded-full flex items-center justify-center mx-auto mb-4 border border-[rgba(251,191,36,0.14)]">
+                <svg className="w-8 h-8 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                 </svg>
               </div>
-              <h3 className="text-lg font-medium text-white mb-2">
+              <h3 className="text-lg font-medium text-neutral-900 mb-2">
                 {activeTab === 'uniqueId' ? 'Enter a Unique ID' : 'Search for Accommodation'}
               </h3>
-              <p className="text-gray-400">
+              <p className="text-neutral-500">
                 {activeTab === 'uniqueId'
                   ? 'Enter the 4-digit unique ID to view accommodation details'
                   : 'Enter an email address and click search to view accommodation details'

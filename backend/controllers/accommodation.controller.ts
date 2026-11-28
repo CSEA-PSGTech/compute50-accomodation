@@ -13,7 +13,7 @@ const registerAccommodationSchema = z.object({
   city: z.string().min(1, 'City is required'),
   phone: z.string().min(1, 'Phone number is required'),
   gender: z.enum(['male', 'female', 'other'], 'Invalid gender'),
-  day: z.enum(['12', '13', '14', '12 & 13', '13 & 14', '12, 13 & 14'], 'Invalid day selection').optional(),
+  day: z.enum(['4 & 5', '3, 4 & 5', '4, 5 & 6', '3, 4, 5 & 6'], 'Invalid day selection').optional(),
   remarks: z.string().optional(),
   optin: z.boolean().optional(),
   allocated: z.boolean().optional(),
@@ -225,7 +225,7 @@ export const getAccommodationStats = async (req: Request, res: Response) => {
     const otherStats = await Accommodation.countDocuments({ gender: 'other' });
 
     // Allocated and occupied (vacated: false) statistics by day
-    const days = ['12', '13', '14', '12 & 13', '13 & 14', '12, 13 & 14'];
+    const days = ['4 & 5', '3, 4 & 5', '4, 5 & 6', '3, 4, 5 & 6'];
     const dayStats = await Promise.all(
       days.map(async (day) => {
         const total = await Accommodation.countDocuments({ day, allocated: true, vacated: false });
@@ -338,7 +338,7 @@ export const getAllAccommodations = async (req: Request, res: Response) => {
 // Zod schema for updating accommodation
 const updateAccommodationSchema = z.object({
   remarks: z.string().optional(),
-  day: z.enum(['12', '13', '14', '12 & 13', '13 & 14', '12, 13 & 14']).optional(),
+  day: z.enum(['4 & 5', '3, 4 & 5', '4, 5 & 6', '3, 4, 5 & 6']).optional(),
   optin: z.boolean().optional(),
   allocated: z.boolean().optional(),
   vacated: z.boolean().optional(),

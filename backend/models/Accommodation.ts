@@ -35,7 +35,7 @@ const AccommodationSchema = new Schema({
     },
     day: {
         type: String,
-        enum: ["12", "13", "14", "12 & 13", "13 & 14", "12, 13 & 14"],
+        enum: ["4 & 5", "3, 4 & 5", "4, 5 & 6", "3, 4, 5 & 6"],
     },
     remarks: {
         type: String,

@@ -1,7 +1,6 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from './AuthContext';
-import infinitumLogo from '../assets/infinitumLogo.png';
 interface SidebarProps {
   isOpen: boolean;
   setIsOpen: (isOpen: boolean) => void;
@@ -36,23 +35,26 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, setIsOpen }) => {
       )}
 
       {/* Sidebar - Desktop Only */}
-      <div className={`hidden lg:flex flex-col w-64 h-full fixed inset-y-0 left-0 z-50 bg-gradient-to-br from-gray-900 via-[rgba(67,2,105,0.3)] to-gray-900 border-r border-purple-500/20`}>
+      <div className={`hidden lg:flex flex-col w-64 h-full fixed inset-y-0 left-0 z-50 bg-gradient-to-br from-white via-[rgba(251,191,36,0.14)] to-[#FAF8F4] border-r border-amber-500/20`}>
         <div className="flex flex-col h-full relative">
           {/* Animated background glow */}
           <div className="absolute inset-0 overflow-hidden pointer-events-none">
-            <div className="absolute w-48 h-48 -top-24 -left-24 bg-purple-600/10 rounded-full blur-3xl animate-pulse"></div>
-            <div className="absolute w-48 h-48 -bottom-24 -right-24 bg-pink-600/10 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1.5s' }}></div>
+            <div className="absolute w-48 h-48 -top-24 -left-24 bg-amber-500/10 rounded-full blur-3xl animate-pulse"></div>
+            <div className="absolute w-48 h-48 -bottom-24 -right-24 bg-orange-500/10 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1.5s' }}></div>
           </div>
 
           {/* Logo/Brand */}
-          <div className="relative flex items-center justify-center h-16 px-4 bg-gradient-to-r from-purple-600/30 to-pink-600/30 border-b border-purple-500/20">
-            <div className="absolute inset-0 bg-gradient-to-r from-purple-600/10 to-pink-600/10 blur-xl"></div>
-            <div className="flex items-center space-x-2 relative z-10">
+          <div className="relative flex items-center justify-center h-16 px-4 bg-gradient-to-r from-amber-500/30 to-orange-500/30 border-b border-amber-500/20">
+            <div className="absolute inset-0 bg-gradient-to-r from-amber-500/10 to-orange-500/10 blur-xl"></div>
+            <div className="flex flex-col items-center justify-center relative z-10 select-none">
               <img
-                src={infinitumLogo}
-                alt="Infinitum Logo"
-                className="h-16 w-auto"
+                src="/compute%2050_logo.png"
+                alt="Compute 50"
+                className="h-12 w-auto object-contain"
               />
+              <div className="mt-0.5 text-[8px] font-mono font-bold tracking-[0.3em] text-neutral-400 uppercase">
+                Accommodation
+              </div>
             </div>
           </div>
 
@@ -66,12 +68,12 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, setIsOpen }) => {
                   to={item.href}
                   onClick={() => setIsOpen(false)}
                   className={`group relative flex items-center px-4 py-3 text-sm font-medium rounded-lg transition-all duration-200 ${isActive
-                    ? 'bg-gradient-to-r from-purple-600/30 to-pink-600/30 text-purple-300 border-r-4 border-purple-500 shadow-lg shadow-purple-500/20'
-                    : 'text-gray-400 hover:bg-purple-500/10 hover:text-purple-300'
+                    ? 'bg-gradient-to-r from-amber-500/30 to-orange-500/30 text-amber-600 border-r-4 border-amber-500 shadow-lg shadow-amber-500/20'
+                    : 'text-neutral-500 hover:bg-amber-500/10 hover:text-amber-600'
                     }`}
                 >
                   {isActive && (
-                    <div className="absolute inset-0 bg-gradient-to-r from-purple-500/20 to-pink-500/20 rounded-lg blur-sm"></div>
+                    <div className="absolute inset-0 bg-gradient-to-r from-amber-500/20 to-orange-500/20 rounded-lg blur-sm"></div>
                   )}
                   <span className="relative z-10">{item.name}</span>
                 </Link>
@@ -80,12 +82,12 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, setIsOpen }) => {
           </nav>
 
           {/* Logout */}
-          <div className="relative z-10 p-4 border-t border-purple-500/20">
+          <div className="relative z-10 p-4 border-t border-amber-500/20">
             <button
               onClick={handleLogout}
-              className="group relative flex items-center w-full px-4 py-3 text-sm font-medium text-pink-400 rounded-lg hover:bg-pink-500/10 transition-all duration-200 overflow-hidden"
+              className="group relative flex items-center w-full px-4 py-3 text-sm font-medium text-orange-400 rounded-lg hover:bg-orange-500/10 transition-all duration-200 overflow-hidden"
             >
-              <div className="absolute inset-0 bg-gradient-to-r from-pink-500/0 to-pink-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-200"></div>
+              <div className="absolute inset-0 bg-gradient-to-r from-orange-500/0 to-orange-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-200"></div>
               <svg className="relative z-10 w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
               </svg>
