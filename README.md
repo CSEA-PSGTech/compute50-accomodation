@@ -1,1 +1,1 @@
-# infinitum-hostel
+# Compute50-Accommodation Portal
